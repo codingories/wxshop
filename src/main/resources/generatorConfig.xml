@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE generatorConfiguration
+        PUBLIC "-//mybatis.org//DTD MyBatis Generator Configuration 1.0//EN"
+        "http://mybatis.org/dtd/mybatis-generator-config_1_0.dtd">
+
+<generatorConfiguration>
+
+    <context id="wxshop" targetRuntime="MyBatis3" defaultModelType="flat">
+        <!-- ===== 数据库连接配置 ===== -->
+        <jdbcConnection
+                driverClass="com.mysql.cj.jdbc.Driver"
+                connectionURL="jdbc:mysql://localhost:3306/shop?useSSL=false&amp;serverTimezone=UTC&amp;allowPublicKeyRetrieval=true&amp;nullCatalogMeansCurrent=true"
+                userId="root"
+                password="root">
+            <property name="nullCatalogMeansCurrent" value="true"/>
+        </jdbcConnection>
+
+
+        <!-- ===== 生成 Entity 实体类 ===== -->
+        <javaModelGenerator
+                targetPackage="com.hcsp.wxshop.generate"
+                targetProject="src/main/java">
+            <!-- 是否允许子包（按 schema 自动创建子目录） -->
+            <property name="enableSubPackages" value="false"/>
+            <!-- setter 方法是否对字符串 trim -->
+            <property name="trimStrings" value="true"/>
+        </javaModelGenerator>
+
+        <!-- ===== 生成 Mapper XML 文件 ===== -->
+        <sqlMapGenerator
+                targetPackage="db.mybatis"
+                targetProject="src/main/resources">
+            <property name="enableSubPackages" value="false"/>
+        </sqlMapGenerator>
+
+        <!-- ===== 生成 Mapper 接口 ===== -->
+        <javaClientGenerator
+                type="XMLMAPPER"
+                targetPackage="com.hcsp.wxshop.generate"
+                targetProject="src/main/java">
+            <property name="enableSubPackages" value="true"/>
+        </javaClientGenerator>
+
+        <table schema="wxshop"
+               tableName="user"
+               domainObjectName="User"
+             >
+            <!-- 使用数据库中实际的列名作为属性名（false = 驼峰转换） -->
+            <property name="useActualColumnNames" value="false"/>
+            <!-- 指定主键列及生成策略 -->
+            <generatedKey column="ID" sqlStatement="MySql" identity="true"/>
+            <columnOverride column="AVATAR_URL" property="avatarUrl" />
+            <columnOverride column="CREATED_AT" property="createdAt" />
+            <columnOverride column="UPDATED_AT" property="updatedAt" />
+        </table>
+
+
+    </context>
+</generatorConfiguration>
